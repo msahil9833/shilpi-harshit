@@ -27,5 +27,9 @@ window.INVITE = {
   mapUrl: 'https://www.google.com/maps/search/?api=1&query=Terapanth+Bhawan+Dholiya+Nora',
 
   // Countdown kis samay tak (Baraat / Reception)
-  countdownTo: '2027-01-30T19:00:00+05:30'
+  countdownTo: '2027-01-30T19:00:00+05:30',
+
+  // Photo gallery: put photos in assets/gallery/ named 1.jpg, 2.jpg, 3.jpg ... (they load automatically).
+  // Or list the file names here, e.g. ['haldi.jpg', 'engagement.jpg']
+  gallery: []
 };
