@@ -301,21 +301,7 @@
       var wob = 'M6 14 C 50 ' + (6 + i % 3 * 2) + ', 90 20, 130 12 S 210 6, 254 13';
       sc.innerHTML = '<path d="' + wob + '"/><path d="M40 18 C 100 14, 160 20, 220 16" style="stroke-width:1.4;opacity:.6"/>';
       h2.after(sc); reveal(sc);
-      if (id && id !== 'events') ['l', 'r'].forEach(function (side, j) {
-        var d = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-        d.setAttribute('class', 'doodle ' + side); d.setAttribute('viewBox', '0 0 100 100'); d.setAttribute('aria-hidden', 'true');
-        d.innerHTML = DOOD[(i * 2 + j) % DOOD.length];
-        c.appendChild(d); reveal(d);
-      });
     });
-    ['.h-date', '.vcard .when', '.finale .dates', '.cd-note', '.card .dm', '.h-venue'].forEach(function (s) { $$(s).forEach(function (el) { el.classList.add('hl'); reveal(el); }); });
-    var ev = $('#events .chap h2');
-    if (ev) { var b = document.createElement('div'); b.className = 'badge'; b.innerHTML = bi('✦ 6 FUNCTIONS · 3 DAYS · 1 VENUE ✦', '✦ 6 कार्यक्रम · 3 दिन · 1 स्थान ✦'); $('#events .chap p').after(b); }
-    var vc = $('.vcard .sub');
-    if (vc) { var b2 = document.createElement('div'); b2.className = 'badge'; b2.innerHTML = bi('ALL FUNCTIONS HERE', 'सभी कार्यक्रम यहीं'); vc.after(b2); }
-    // event posters: highlight the time once the poster is built
-    var mo = new MutationObserver(function () { $$('.poster .p-time').forEach(function (el) { if (!el.classList.contains('hl')) { el.classList.add('hl', 'in'); } }); });
-    var ht = $('#htrack'); if (ht) mo.observe(ht, { childList: true });
   }
 
   /* ---------- 5. easy form: only the name is needed ---------- */

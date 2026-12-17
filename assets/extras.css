@@ -250,3 +250,44 @@ html[lang=hi] .req-opt{font-style:normal}
   .doodle.l{top:7svh;left:14px}.doodle.r{top:calc(7svh + 14px);right:14px}
   body.started #bggal{opacity:.2}
 }
+
+/* =====================================================================
+   V3 — clean alignment, minimal, readable text that grows on hover
+   ===================================================================== */
+/* cursive headings: give each word room so swashes are never cut */
+.chap h2{overflow:visible;padding:0 6px}
+.chap h2 .word{padding:.08em .3em .28em .18em;margin:-.08em -.3em -.28em -.18em}
+html[lang=en] .chap h2{font-size:clamp(42px,11.5vw,86px);line-height:1.22;text-wrap:balance}
+.chap{padding-left:max(28px,6vw);padding-right:max(28px,6vw)}
+.chap p{text-wrap:pretty}
+.scrawl{margin-top:6px}
+/* minimal: no highlighter, no doodles, quieter background gallery */
+.hl::after,.doodle,.badge{display:none!important}
+#bggal .pc .cap{display:none}
+#bggal .pc{padding-bottom:7px}
+body.started #bggal{opacity:.16}
+@media (max-width:640px){body.started #bggal{opacity:.12}}
+/* readable body text */
+html.light .chap p,html.light .p-desc,html.light .cols p,html.light .deck,html.light .dsec .lead,html.light .hand,
+html.light .sky-hint,html.light .cd-note,html.light .finale .with,html.light .finale .place,html.light .h-venue,html.light .mq-note,html.light .vcard .when{color:#5A3828!important}
+/* hover: text grows and turns bold, clear to read */
+.chap p,.p-desc,.cols p,.deck,.dsec .lead,.hand,.sky-hint,.cd-note,.finale .with,.finale .place,.fams .side,.h-venue,.seq p,
+.f-hint,#tDone p,.jh-in .par,.mq-note,.vcard .sub,.vcard .when,.chap .kick,.ph figcaption{
+  transition:scale .35s cubic-bezier(.2,.9,.3,1.2),color .3s,font-weight .2s,text-shadow .3s;transform-origin:50% 50%}
+@media (hover:hover){
+  .chap p:hover,.p-desc:hover,.cols p:hover,.deck:hover,.dsec .lead:hover,.hand:hover,.sky-hint:hover,.cd-note:hover,.finale .with:hover,
+  .finale .place:hover,.fams .side:hover,.h-venue:hover,.seq p:hover,.f-hint:hover,#tDone p:hover,.jh-in .par:hover,.mq-note:hover,
+  .vcard .sub:hover,.vcard .when:hover,.chap .kick:hover,.ph figcaption:hover{scale:1.07!important;font-weight:600;color:#2A0D12!important}
+}
+/* phones (no hover): tap and hold does the same */
+@media (hover:none){
+  .chap p:active,.p-desc:active,.cols p:active,.deck:active,.dsec .lead:active,.hand:active,.cd-note:active,.finale .with:active,
+  .finale .place:active,.h-venue:active,.f-hint:active,#tDone p:active,.jh-in .par:active{scale:1.05!important;font-weight:600;color:#2A0D12!important}
+}
+.cols p:hover{scale:1.03!important}
+.poster .p-desc:hover,.poster .p-desc:active,.jh-in .par:hover,.jh-in .par:active{color:inherit!important}
+.chap h2{padding:.34em 10px .3em;margin-top:-.34em!important;margin-bottom:-.3em!important}
+.chap h2 .word{padding-top:.3em;margin-top:-.3em}
+.chap h2 .word>.gold{padding:.32em .38em .3em .24em;margin:-.32em -.38em -.3em -.24em}
+@media (hover:hover){html.light body :is(.chap p,.p-desc,.cols p,.deck,.dsec .lead,.hand,.sky-hint,.cd-note,.finale .with,.finale .place,.fams .side,.h-venue,.seq p,.f-hint,#tDone p,.mq-note,.vcard .sub,.vcard .when,.chap .kick):hover{color:#2A0D12!important}}
+@media (hover:none){html.light body :is(.chap p,.cols p,.deck,.dsec .lead,.hand,.cd-note,.finale .with,.finale .place,.h-venue,.f-hint,#tDone p):active{color:#2A0D12!important}}
