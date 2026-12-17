@@ -9,7 +9,7 @@ window.INVITE = {
 
   // Google Sheet ka Apps Script "Web app URL" yahan paste karein (google-sheet-setup guide dekhein)
   // Example: 'https://script.google.com/macros/s/AKfycb..../exec'
-  sheetUrl: '',
+  sheetUrl: 'https://script.google.com/macros/s/AKfycby12DFyf307exS-ePkHia-aILxbn-0XsHaPeqIS8GFpGwhtitmKYydRqRDn_WisR5cgnA/exec',
 
   // Coordinator ka WhatsApp number (country code ke saath, bina + ke). Example: '919876543210'
   // Khali chhodenge to "WhatsApp par bhi bhejein" button nahi dikhega.
